@@ -4,7 +4,6 @@ plugins {
     id("org.javamodularity.moduleplugin") version "1.8.15"
     id("org.openjfx.javafxplugin") version "0.0.13"
     id("org.beryx.jlink") version "2.25.0"
-    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 group = "progmeth_2025_1"
@@ -34,7 +33,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
 
-    // JavaFX Windows natives — bundled into fat JAR for java -jar support
+    // JavaFX Windows natives bundled for fat JAR
     implementation("org.openjfx:javafx-base:24.0.2:win")
     implementation("org.openjfx:javafx-graphics:24.0.2:win")
     implementation("org.openjfx:javafx-controls:24.0.2:win")
@@ -46,15 +45,18 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-tasks.shadowJar {
+// Fat JAR: bundles all dependencies including JavaFX into one jar
+tasks.jar {
     archiveBaseName.set("AnimeSurvivor")
-    archiveClassifier.set("")
     archiveVersion.set("")
     manifest {
         attributes["Main-Class"] = "application.Launcher"
     }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(configurations.runtimeClasspath.get().map {
+        if (it.isDirectory) it else zipTree(it)
+    })
     exclude("**/module-info.class")
-    mergeServiceFiles()
 }
 
 jlink {
