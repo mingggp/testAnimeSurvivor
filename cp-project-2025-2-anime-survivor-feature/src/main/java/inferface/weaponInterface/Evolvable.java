@@ -1,0 +1,8 @@
+package inferface.weaponInterface;
+
+public interface Evolvable {
+
+    boolean isEvolvable();
+
+    void Evolve(int index);
+}
