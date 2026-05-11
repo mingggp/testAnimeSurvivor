@@ -21,6 +21,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import utils.SceneManager;
 import vfx.VFXManager;
+import utils.SpriteManager;
 
 public class MalevolentKitchen extends Item implements Usable , Renderable , Updatable , Craftable , Unique , RenderBehind {
 
@@ -37,12 +38,12 @@ public class MalevolentKitchen extends Item implements Usable , Renderable , Upd
 
     public MalevolentKitchen(GameManager gameManager) {
         super("malevolentKitchen");
-        this.setIcon( new Image("item/icon/" + this.getName() +".png"));
-        this.popUp = new Image("SHRINE4.png");
+        this.setIcon( SpriteManager.load("item/icon/" + this.getName() +".png"));
+        this.popUp = SpriteManager.load("SHRINE4.png");
         this.gameManager = gameManager;
         this.duration = 30;
         this.cooldown = 60;
-        this.sprite = new Image("shrine.png");
+        this.sprite = SpriteManager.load("shrine.png");
     }
    @Override
     public void use(int slot) {

@@ -9,6 +9,7 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import utils.SpriteManager;
 
 public class Lazer extends Weapon {
 
@@ -29,8 +30,8 @@ public class Lazer extends Weapon {
     public Lazer(GameManager gameManager,Standard standard){
         super("Lazer",1,30);
         this.gameManager = gameManager;
-        this.setIcon(new Image("weapon/icon/Lazer.png"));
-        this.sprite = new Image("weapon/asset/mania3.png");
+        this.setIcon(SpriteManager.load("weapon/icon/Lazer.png"));
+        this.sprite = SpriteManager.load("weapon/asset/mania3.png");
         timeSinceUse = this.getCooldown();
         width = 616;
         height = 1080;

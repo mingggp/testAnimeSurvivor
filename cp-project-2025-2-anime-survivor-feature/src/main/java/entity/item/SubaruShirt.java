@@ -7,6 +7,7 @@ import inferface.itemInterface.Unique;
 import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 public class SubaruShirt extends Item implements Droppable , Unique {
 
@@ -17,7 +18,7 @@ public class SubaruShirt extends Item implements Droppable , Unique {
         super("subaruShirt");
         this.setAmount(1);
         this.gameManager = gameManager;
-        this.setIcon( new Image("item/icon/subaruShirt.png"));
+        this.setIcon( SpriteManager.load("item/icon/subaruShirt.png"));
     }
     public SubaruShirt(SubaruShirt subaruShirt){
         super(subaruShirt.getName());

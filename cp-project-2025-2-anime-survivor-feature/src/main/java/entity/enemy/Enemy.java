@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import utils.CollisionChecker;
 import vfx.VFXManager;
+import utils.SpriteManager;
 
 public class Enemy extends Entity {
 
@@ -35,7 +36,7 @@ public class Enemy extends Entity {
         this.setCurrentHP(maxHP);
         this.collisionOn = true;
         this.movable = true;
-        this.setSprite( new Image(name + ".png"));
+        this.setSprite( SpriteManager.load(name + ".png"));
     }
     // Overloaded Constructor for spawner
     public Enemy(Enemy enemy,double mapX,double mapY){

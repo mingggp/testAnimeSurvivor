@@ -8,6 +8,7 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import utils.SceneManager;
+import utils.SpriteManager;
 
 public class Soda extends Item implements Usable, Droppable {
 
@@ -20,7 +21,7 @@ public class Soda extends Item implements Usable, Droppable {
         super("soda");
         this.setAmount(1);
         this.gameManager = gameManager;
-        this.setIcon( new Image("item/icon/" + this.getName() +".png"));
+        this.setIcon( SpriteManager.load("item/icon/" + this.getName() +".png"));
         usageTime = -10.0;
         this.cooldown = 3;
     }

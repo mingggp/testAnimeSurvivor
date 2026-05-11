@@ -16,6 +16,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import tile.TileManager;
 import vfx.VFXManager;
+import utils.SpriteManager;
 
 
 public class GameCanvas extends Canvas{
@@ -52,7 +53,7 @@ public class GameCanvas extends Canvas{
         }
         else if(state == GameState.DEATH && !isResultDrawn){
 
-            gc.drawImage(new Image("STAGECOMPLETE.png"),0,0);
+            gc.drawImage(SpriteManager.load("STAGECOMPLETE.png"),0,0);
             isResultDrawn = true;
             return;
         }

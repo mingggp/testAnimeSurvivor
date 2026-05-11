@@ -23,8 +23,10 @@ import utils.InputManager;
 import utils.SceneManager;
 import utils.SoundManager;
 import vfx.VFXManager;
+import utils.SpriteManager;
 
 import java.util.*;
+import utils.SpriteManager;
 
 public class GameManager {
     
@@ -419,9 +421,9 @@ public class GameManager {
     }
     private void initializeAllCharacter(){
         allCharacterList = new Character[16];
-        Character character1 = new Character( "sukuna", 300,  10000,256,new Cleave(this),new Image("character/icon/sukunaIcon.png"),new Image("character/sprite/sukuna.png"));
+        Character character1 = new Character( "sukuna", 300,  10000,256,new Cleave(this),SpriteManager.load("character/icon/sukunaIcon.png"),SpriteManager.load("character/sprite/sukuna.png"));
         allCharacterList[0] = character1;
-        Character character2 = new Character( "gojo", 300,  1000,256,new Infinity(  this),new Image("character/icon/gojoIcon.png"),new Image("character/sprite/gojo.png"));
+        Character character2 = new Character( "gojo", 300,  1000,256,new Infinity(  this),SpriteManager.load("character/icon/gojoIcon.png"),SpriteManager.load("character/sprite/gojo.png"));
         allCharacterList[1] = character2;
     }
 

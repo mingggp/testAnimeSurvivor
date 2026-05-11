@@ -2,8 +2,10 @@ package tile;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 import java.io.*;
+import utils.SpriteManager;
 
 public class TileManager {
 
@@ -20,10 +22,10 @@ public class TileManager {
     }
     public void getTileImage(){
         tiles[0] = new Tile();
-        tiles[0].image = new Image("tile/dirt.png");
+        tiles[0].image = SpriteManager.load("tile/dirt.png");
         tiles[0].collision = true;
         tiles[1] = new Tile();
-        tiles[1].image = new Image("tile/grass.png");
+        tiles[1].image = SpriteManager.load("tile/grass.png");
     }
     public void loadMap(){
         try{

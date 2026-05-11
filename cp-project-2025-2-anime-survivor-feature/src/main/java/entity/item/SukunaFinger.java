@@ -7,6 +7,7 @@ import inferface.itemInterface.Material;
 import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 public class SukunaFinger extends Item implements Material, Droppable {
 
@@ -17,7 +18,7 @@ public class SukunaFinger extends Item implements Material, Droppable {
         super("sukunaFinger");
         this.setAmount(1);
         this.gameManager = gameManager;
-        this.setIcon( new Image("item/icon/sukunaFinger.png"));
+        this.setIcon( SpriteManager.load("item/icon/sukunaFinger.png"));
     }
     public SukunaFinger(SukunaFinger sukunaFinger){
         super(sukunaFinger.getName());

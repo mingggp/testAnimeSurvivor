@@ -13,8 +13,10 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import utils.SpriteManager;
 
 import java.util.Objects;
+import utils.SpriteManager;
 
 public class Infinity extends Weapon implements Evolvable {
 
@@ -35,8 +37,8 @@ public class Infinity extends Weapon implements Evolvable {
     public Infinity(GameManager gameManager) {
         super("infinity", 8, 0);
         this.gameManager = gameManager;
-        this.setIcon(new Image("weapon/icon/infinityIcon.png"));
-        this.sprite = new Image("weapon/asset/infinity.png");
+        this.setIcon(SpriteManager.load("weapon/icon/infinityIcon.png"));
+        this.sprite = SpriteManager.load("weapon/asset/infinity.png");
         timeSinceUse = this.getCooldown();
         radius = 144;
         damage = 3;

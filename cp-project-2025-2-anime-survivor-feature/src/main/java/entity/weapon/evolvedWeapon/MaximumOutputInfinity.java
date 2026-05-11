@@ -9,6 +9,7 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import utils.SpriteManager;
 
 public class MaximumOutputInfinity extends Weapon {
 
@@ -26,8 +27,8 @@ public class MaximumOutputInfinity extends Weapon {
     public MaximumOutputInfinity(GameManager gameManager) {
         super("maximumInfinity", 1, 0);
         this.gameManager = gameManager;
-        this.setIcon(new Image("weapon/icon/maximumInfinityIcon.png"));
-        this.sprite = new Image("weapon/asset/maximumInfinity.png");
+        this.setIcon(SpriteManager.load("weapon/icon/maximumInfinityIcon.png"));
+        this.sprite = SpriteManager.load("weapon/asset/maximumInfinity.png");
         timeSinceUse = this.getCooldown();
         radius = 360;
         damage = 15;

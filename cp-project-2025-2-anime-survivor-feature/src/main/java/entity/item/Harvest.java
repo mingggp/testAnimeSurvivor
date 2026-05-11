@@ -9,6 +9,7 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import utils.SceneManager;
+import utils.SpriteManager;
 
 
 public class Harvest extends Item implements Usable, Updatable , Droppable {
@@ -24,7 +25,7 @@ public class Harvest extends Item implements Usable, Updatable , Droppable {
         super("harvest");
         this.setAmount(1);
         this.gameManager = gameManager;
-        this.setIcon( new Image("item/icon/" + this.getName() +".png"));
+        this.setIcon( SpriteManager.load("item/icon/" + this.getName() +".png"));
         usageTime = -10.0;
         this.duration = 5;
         this.cooldown = 5;
