@@ -8,8 +8,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import vfx.VFXManager;
+import utils.SpriteManager;
 
 import java.util.Random;
+import utils.SpriteManager;
 
 public class Cleave extends Weapon {
 
@@ -25,8 +27,8 @@ public class Cleave extends Weapon {
 
     public Cleave(GameManager gameManager){
         super("cleave",8,0);
-        this.setIcon(new Image("weapon/icon/cleave.png"));
-        this.sprite = (new Image("weapon/asset/blackSlash.png"));
+        this.setIcon(SpriteManager.load("weapon/icon/cleave.png"));
+        this.sprite = (SpriteManager.load("weapon/asset/blackSlash.png"));
         this.gameManager = gameManager;
         timeSinceUse = 10;
         size = 288;

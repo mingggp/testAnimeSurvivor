@@ -6,6 +6,7 @@ import inferface.GameObject;
 import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 public class Chest extends Entity {
 
@@ -17,8 +18,8 @@ public class Chest extends Entity {
     public Chest(GameManager gameManager){
         this.gameManager=gameManager;
         try {
-            this.sprite = new Image("item/chest.png");
-            this.sprite2 = new Image("arrow.png");
+            this.sprite = SpriteManager.load("item/chest.png");
+            this.sprite2 = SpriteManager.load("arrow.png");
         } catch (Exception e) {
             this.sprite = null;
             this.sprite2 = null;

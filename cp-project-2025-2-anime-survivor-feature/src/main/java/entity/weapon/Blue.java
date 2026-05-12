@@ -4,12 +4,13 @@ import core.GameManager;
 import inferface.GameObject;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 public class Blue extends Weapon{
 
     public Blue(GameManager gameManager){
         super("blue",8,1);
-        this.setIcon(new Image("weapon/icon/blue.png"));
+        this.setIcon(SpriteManager.load("weapon/icon/blue.png"));
     }
 
     @Override

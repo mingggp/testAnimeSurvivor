@@ -6,6 +6,7 @@ import inferface.GameObject;
 import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 public class ExpOrb extends Entity {
 
@@ -25,7 +26,7 @@ public class ExpOrb extends Entity {
         this.xpAmount = xpAmount;
         this.gameManager = gameManager;
         try {
-            this.red = new Image("item/redorb.png");
+            this.red = SpriteManager.load("item/redorb.png");
         } catch (Exception e) {
             this.red = null;
         }

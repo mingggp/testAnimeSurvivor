@@ -13,10 +13,12 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import utils.SpriteManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Objects;
+import utils.SpriteManager;
 
 public class Standard extends Weapon implements Evolvable {
 
@@ -40,9 +42,9 @@ public class Standard extends Weapon implements Evolvable {
     public Standard(GameManager gameManager){
         super("standard",8,2);
         this.gameManager = gameManager;
-        this.setIcon(new Image("weapon/icon/osu.png"));
-        this.cursor = new Image("weapon/asset/cursor.png");
-        this.trail = new Image("weapon/asset/cursorTrail.png");
+        this.setIcon(SpriteManager.load("weapon/icon/osu.png"));
+        this.cursor = SpriteManager.load("weapon/asset/cursor.png");
+        this.trail = SpriteManager.load("weapon/asset/cursorTrail.png");
         timeSinceUse = this.getCooldown();
         this.width =64;
         this.height = 64;

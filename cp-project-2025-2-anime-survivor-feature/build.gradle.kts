@@ -15,12 +15,6 @@ repositories {
 
 val junitVersion = "5.10.0"
 
-// java {
-//     toolchain {
-//         languageVersion = JavaLanguageVersion.of(24)
-//     }
-// }
-
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
 }
@@ -38,10 +32,31 @@ javafx {
 dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+
+    // JavaFX Windows natives bundled for fat JAR
+    implementation("org.openjfx:javafx-base:24.0.2:win")
+    implementation("org.openjfx:javafx-graphics:24.0.2:win")
+    implementation("org.openjfx:javafx-controls:24.0.2:win")
+    implementation("org.openjfx:javafx-fxml:24.0.2:win")
+    implementation("org.openjfx:javafx-media:24.0.2:win")
 }
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+// Fat JAR: bundles all dependencies including JavaFX into one jar
+tasks.jar {
+    archiveBaseName.set("AnimeSurvivor")
+    archiveVersion.set("")
+    manifest {
+        attributes["Main-Class"] = "application.Launcher"
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(configurations.runtimeClasspath.get().map {
+        if (it.isDirectory) it else zipTree(it)
+    })
+    exclude("**/module-info.class")
 }
 
 jlink {

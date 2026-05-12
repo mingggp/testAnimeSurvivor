@@ -11,9 +11,11 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import utils.SpriteManager;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import utils.SpriteManager;
 
 public class Dismantle extends Weapon implements Evolvable {
 
@@ -35,8 +37,8 @@ public class Dismantle extends Weapon implements Evolvable {
     //for all weapon list
     public Dismantle(GameManager gameManager){
         super("dismantle",8,3);
-        sprite = new Image("weapon/asset/dismantle.png");
-        this.setIcon(new Image("weapon/icon/dismantle.png"));
+        sprite = SpriteManager.load("weapon/asset/dismantle.png");
+        this.setIcon(SpriteManager.load("weapon/icon/dismantle.png"));
         this.gameManager = gameManager;
         this.speed = 1000;
         timeSinceUse = 0;

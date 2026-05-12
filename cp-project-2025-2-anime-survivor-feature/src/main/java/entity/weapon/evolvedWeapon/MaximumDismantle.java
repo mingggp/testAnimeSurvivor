@@ -9,8 +9,10 @@ import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import utils.SpriteManager;
 
 import java.util.ArrayList;
+import utils.SpriteManager;
 
 public class MaximumDismantle extends Weapon {
 
@@ -30,8 +32,8 @@ public class MaximumDismantle extends Weapon {
 
     public MaximumDismantle(GameManager gameManager){
         super("maximumDismantle",1,2);
-        sprite = new Image("weapon/asset/maximumDismantle.png");
-        this.setIcon(new Image("weapon/icon/maximumDismantleIcon.png"));
+        sprite = SpriteManager.load("weapon/asset/maximumDismantle.png");
+        this.setIcon(SpriteManager.load("weapon/icon/maximumDismantleIcon.png"));
         this.gameManager = gameManager;
         this.speed = 2000;
         timeSinceUse = 0;

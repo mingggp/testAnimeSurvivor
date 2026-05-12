@@ -4,12 +4,13 @@ import core.GameManager;
 import inferface.GameObject;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 public class Bible extends Weapon{
 
     public Bible(GameManager gameManager){
         super("bible",8,1);
-        this.setIcon(new Image("weapon/icon/bible.png"));
+        this.setIcon(SpriteManager.load("weapon/icon/bible.png"));
     }
 
     @Override

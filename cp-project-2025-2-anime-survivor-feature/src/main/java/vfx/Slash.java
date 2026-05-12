@@ -2,8 +2,10 @@ package vfx;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import utils.SpriteManager;
 
 import java.util.Random;
+import utils.SpriteManager;
 
 public class Slash {
 
@@ -12,8 +14,8 @@ public class Slash {
     private double age;
     private int size;
     private double angle;
-    private static final Image whiteSlash = new Image("weapon/asset/whiteSlash.png");
-    private static final Image blackSlash = new Image("weapon/asset/blackSlash.png");
+    private static final Image whiteSlash = SpriteManager.load("weapon/asset/whiteSlash.png");
+    private static final Image blackSlash = SpriteManager.load("weapon/asset/blackSlash.png");
     private static int i = 0;
     private Image sprite;
 
